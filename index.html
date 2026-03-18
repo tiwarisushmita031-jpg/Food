@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Food Recipe App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+        h1 {
+            color: #ff6347;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            margin: 30px auto;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            width: 90%;
+        }
+        ul {
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🍔 Food Recipe App</h1>
+
+    <div class="container">
+        <h3>Add Recipe</h3>
+        <input type="text" id="foodName" placeholder="Food name">
+        <input type="text" id="ingredients" placeholder="Ingredients (comma separated)">
+        <button onclick="addRecipe()">Add</button>
+    </div>
+
+    <div class="container">
+        <h3>Search Recipe</h3>
+        <input type="text" id="searchFood" placeholder="Enter food name">
+        <button onclick="searchRecipe()">Search</button>
+        <ul id="result"></ul>
+    </div>
+
+    <script>
+        let recipes = {
+            pizza: ["dough", "cheese", "tomato sauce"],
+            salad: ["lettuce", "tomato", "cucumber"]
+        };
+
+        function addRecipe() {
+            let food = document.getElementById("foodName").value.toLowerCase();
+            let ingredients = document.getElementById("ingredients").value.split(",");
+
+            recipes[food] = ingredients.map(i => i.trim());
+
+            alert(food + " added!");
+        }
+
+        function searchRecipe() {
+            let food = document.getElementById("searchFood").value.toLowerCase();
+            let result = document.getElementById("result");
+
+            result.innerHTML = "";
+
+            if (recipes[food]) {
+                recipes[food].forEach(item => {
+                    let li = document.createElement("li");
+                    li.textContent = item;
+                    result.appendChild(li);
+                });
+            } else {
+                result.innerHTML = "<li>Recipe not found</li>";
+            }
+        }
+    </script>
+
+</body>
+</html>
